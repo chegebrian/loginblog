@@ -1,0 +1,27 @@
+{%extends 'index.html'%}
+{%block main%}
+<form action="{{url_for('edit_blog', id=blog.id)}}" method="post" novalidate>
+  {{form.hidden_tag()}}
+  <div class="mb-3">
+    <div>{{form.title.label}}</div>
+    <div>{{form.title()}}</div>
+  </div>
+  <div class="mb-3">
+    <div>{{form.subtitle.label}}</div>
+    <div>{{form.subtitle()}}</div>
+  </div>
+  <div class="mb-3">
+    <div>{{form.username.label}}</div>
+    <div>{{form.username()}}</div>
+  </div>
+  <div class="mb-3">
+    <div>{{form.img_url.label}}</div>
+    <div>{{form.img_url()}}</div>
+  </div>
+  <div class="mb-3">
+    <div>{{form.content.label}}</div>
+    <div>{{form.content()}}</div>
+  </div>
+  <div>{{form.submit}}</div>
+</form>
+{%endblock%}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{%block title%}Blogs{%endblock%}</title>
+    {{bootstrap.load_css()}} {{ckeditor.load()}}
+  </head>
+  <body>
+    <nav class="navbar navbar-light bg-light">
+      <div class="container-fluid">
+        <a href="{{url_for('home')}}" class="navbar-brand">Brian's Blog</a>
+        <ul class="mb-2 d-flex justify-content-center gap-3 nav">
+          <li class="nav-item">
+            <a href="{{url_for('home')}}" class="nav-link active">Home</a>
+          </li>
+          {%if current_user.is_authenticated%}
+          <li class="nav-item">
+            <a href="{{url_for('logout')}}" class="nav-link">Log out</a>
+          </li>
+          {%else%}
+          <li class="nav-item">
+            <a href="{{url_for('login')}}" class="nav-link">Login</a>
+          </li>
+          <li class="nav-item">
+            <a href="{{url_for('register')}}" class="nav-link">Register</a>
+          </li>
+
+          {%endif%}
+        </ul>
+      </div>
+    </nav>
+    {%block main%}
+    <h1>Blogs</h1>
+
+    {%if posts%} {%for post in posts%}
+    <a
+      href="{{url_for('view_blog', id=post.id)}}"
+      class="text-decoration-none link-dark"
+    >
+      <h3>{{post['title']}}</h3>
+      <p>{{post['subtitle']}}</p>
+      <i>posted by {{post['user_name']}}</i>
+      <!-- <div>{{post.content|safe}}</div> -->
+      {%if current_user.get_id() == "1"%}
+      <a
+        href="{{url_for('delete_blog', id = post.id)}}"
+        class="text-decoration-none"
+        >❌</a
+      >
+      {%endif%}
+    </a>
+    {%endfor%} {%else%}
+    <p>No blog added.</p>
+    {%endif%} {%if current_user.get_id() == "1"%}
+    <div class="mt-3">
+      <a href="{{url_for('add_blog')}}" class="btn btn-primary">Add blog</a>
+    </div>
+    {%endif%} {%endblock%} {{bootstrap.load_js()}} {{ckeditor.config(name="Blog
+    Content")}}
+  </body>
+</html>

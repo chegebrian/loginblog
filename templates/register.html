@@ -1,0 +1,4 @@
+{%extends 'index.html'%} {%from 'bootstrap5/form.html' import render_form%}
+{%block title%}Register{%endblock%} {%block main%}
+<p>Register</p>
+{{render_form(form,novalidate)}} {%endblock%}

@@ -1,0 +1,29 @@
+{%extends 'index.html'%} {%from 'bootstrap5/form.html' import render_form%}
+{%block title%}{{blog.title}}{%endblock%} {%block main%}
+<div>
+  <h3>{{blog['title']}}</h3>
+  <p>{{blog['subtitle']}}</p>
+
+  <div>{{blog.content|safe}}</div>
+  <i>posted by {{blog['user_name']}}</i>
+  {%if current_user.get_id() == "1"%}
+  <a href="{{url_for('edit_blog', id = blog.id)}}" class="btn btn-primary"
+    >edit post</a
+  >
+  {%endif%} {% if current_user.is_authenticated%}
+  <div class="mt-5">{{render_form(form,novalidate)}}</div>
+
+  {%else%}
+  <p>Kindly login or register to comment</p>
+  {%endif%}
+  <h3>comments</h3>
+  {%if comments%}
+  <ul>
+    {%for comment in comments%}
+    <li>{{comment['text']|safe}}</li>
+    <span>by {{comment.user.username}}</span>
+    {%endfor%}
+  </ul>
+  {%endif%}
+</div>
+{%endblock%}

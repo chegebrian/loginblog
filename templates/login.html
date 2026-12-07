@@ -1,0 +1,16 @@
+{%extends 'index.html'%} {%from 'bootstrap5/form.html' import render_form%}
+{%block title%}Login{%endblock%} {%block main%} {%with errors =
+get_flashed_messages(category_filter=['registererr'])%} {%if errors%} {%for err
+in errors%}
+<p>{{err}}</p>
+{%endfor%} {%endif%} {%endwith%} {%with errors =
+get_flashed_messages(category_filter=['emailerr'])%} {%if errors%} {%for err in
+errors%}
+<p>{{err}}</p>
+{%endfor%} {%endif%} {%endwith%} {%with errors =
+get_flashed_messages(category_filter=['passworderr'])%} {%if errors%} {%for err
+in errors%}
+<p>{{err}}</p>
+{%endfor%} {%endif%} {%endwith%}
+<p>Login</p>
+{{render_form(form,novalidate)}} {%endblock%}
